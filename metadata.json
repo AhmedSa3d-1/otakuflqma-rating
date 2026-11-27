@@ -1,0 +1,6 @@
+{
+  "name": "OtakuFlQma Rating Studio",
+  "description": "استوديو تقييمات أوتاكو في القمة — منصة احترافية لتصميم إنفوجرافيك وبطاقات تقييمات الأنمي الجاهزة للنشر.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

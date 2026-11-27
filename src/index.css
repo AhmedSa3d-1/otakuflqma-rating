@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --otaku-bg: #101318;
+    --otaku-surface: #181B22;
+    --otaku-card: #1E222B;
+    --otaku-accent: #E60066;
+    --otaku-accent-hover: #FF1A75;
+    --otaku-gold: #D4AF37;
+    --otaku-text: #FFFFFF;
+    --otaku-muted: #CCCAC5;
+  }
+
+  html {
+    font-family: "Cairo", "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+    background-color: #101318;
+    color: #FFFFFF;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #101318;
+    color: #FFFFFF;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-cairo {
+  font-family: "Cairo", sans-serif;
+}
+
+.font-tajawal {
+  font-family: "Tajawal", sans-serif;
+}
+
+.font-ibm {
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+}
+
+.font-outfit {
+  font-family: "Outfit", sans-serif;
+}
+
+.font-cinzel {
+  font-family: "Cinzel", serif;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101318;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C313D;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #42495B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
