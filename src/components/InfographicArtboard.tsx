@@ -170,7 +170,7 @@ export const InfographicArtboard: React.FC<InfographicArtboardProps> = ({
         >
           {project.footer.mode === 'logo_text' && (
             <img
-              src={project.footer.customLogoUrl || '/assets/aistudio/Logo_372f86d9.png'}
+              src={project.footer.customLogoUrl || '/logo.png'}
               alt="OtakuFlQma"
               referrerPolicy="no-referrer"
               style={{

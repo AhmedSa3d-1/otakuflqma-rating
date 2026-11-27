@@ -38,7 +38,7 @@ export const GoldCrownIcon: React.FC<{
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showArabic = true,
-  customLogoUrl = '/assets/aistudio/Logo_372f86d9.png',
+  customLogoUrl = '/logo.png',
 }) => {
   const titleSize =
     size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-xl' : 'text-base';

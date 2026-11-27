@@ -357,7 +357,7 @@ function buildBaseProject(
       handleText: '@OtakuFlQma',
       brandLabel: 'OtakuFlQma · أوتاكو في القمة',
       showSocialIcons: true,
-      customLogoUrl: '/assets/aistudio/Logo_372f86d9.png',
+      customLogoUrl: '/logo.png',
     },
     entries: partial.entries ?? [],
     layers: DEFAULT_LAYERS.map((l) => ({ ...l })),
