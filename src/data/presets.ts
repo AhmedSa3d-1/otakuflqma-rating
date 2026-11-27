@@ -1,3 +1,4 @@
+import { getAssetUrl } from '../utils/studioLogic';
 import type {
   DesignProject,
   LayerState,
@@ -357,7 +358,7 @@ function buildBaseProject(
       handleText: '@OtakuFlQma',
       brandLabel: 'OtakuFlQma · أوتاكو في القمة',
       showSocialIcons: true,
-      customLogoUrl: '/logo.png',
+      customLogoUrl: getAssetUrl('logo.png'),
     },
     entries: partial.entries ?? [],
     layers: DEFAULT_LAYERS.map((l) => ({ ...l })),

@@ -1,4 +1,5 @@
 import React from 'react';
+import { getAssetUrl } from '../utils/studioLogic';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -38,7 +39,7 @@ export const GoldCrownIcon: React.FC<{
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showArabic = true,
-  customLogoUrl = '/logo.png',
+  customLogoUrl = getAssetUrl('logo.png'),
 }) => {
   const titleSize =
     size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-xl' : 'text-base';
