@@ -4,10 +4,12 @@ import {
   clampImageSettings,
   computePreviewScale,
   formatRating,
+  getAssetUrl,
   getDimensionsForPreset,
   normalizeLegacyProviderId,
   reorderEntryRank,
   reorderLayer,
+  resolveLogoUrl,
   sortEntriesByEpisode,
   sortEntriesByRating,
   validateProjectJson,
@@ -346,3 +348,34 @@ test('runRankingEngine respects single provider, mixed-source opt-in, and minVot
   assert.equal(mixed.length, 2);
   assert.equal(mixed[1].activeProvider, 'tenrai');
 });
+
+test('getAssetUrl and resolveLogoUrl normalize paths and preserve data URIs', () => {
+  assert.equal(getAssetUrl('logo.png'), './logo.png');
+  assert.equal(getAssetUrl('/logo.png'), './logo.png');
+  assert.equal(
+    getAssetUrl('data:image/png;base64,123'),
+    'data:image/png;base64,123'
+  );
+  assert.equal(
+    getAssetUrl('https://example.com/logo.png'),
+    'https://example.com/logo.png'
+  );
+
+  assert.equal(resolveLogoUrl(undefined), './logo.png');
+  assert.equal(resolveLogoUrl(''), './logo.png');
+  assert.equal(resolveLogoUrl('/logo.png'), './logo.png');
+  assert.equal(resolveLogoUrl('./logo.png'), './logo.png');
+  assert.equal(
+    resolveLogoUrl('/assets/aistudio/Logo_372f86d9.png'),
+    './logo.png'
+  );
+  assert.equal(
+    resolveLogoUrl('data:image/png;base64,abc'),
+    'data:image/png;base64,abc'
+  );
+  assert.equal(
+    resolveLogoUrl('https://cdn.example.com/custom.png'),
+    'https://cdn.example.com/custom.png'
+  );
+});
+

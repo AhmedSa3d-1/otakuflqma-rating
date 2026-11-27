@@ -1,5 +1,4 @@
-import React from 'react';
-import { getAssetUrl } from '../utils/studioLogic';
+import { resolveLogoUrl } from '../utils/studioLogic';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -39,19 +38,25 @@ export const GoldCrownIcon: React.FC<{
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showArabic = true,
-  customLogoUrl = getAssetUrl('logo.png'),
+  customLogoUrl,
 }) => {
   const titleSize =
     size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-xl' : 'text-base';
   const logoSize =
     size === 'sm' ? 'w-6 h-6' : size === 'lg' ? 'w-9 h-9' : 'w-7 h-7';
+  const logoSrc = resolveLogoUrl(customLogoUrl);
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
       <img
-        src={customLogoUrl}
+        src={logoSrc}
         alt="OtakuFlQma Logo"
         referrerPolicy="no-referrer"
+        onError={(e) => {
+          if (e.currentTarget.src !== './logo.png') {
+            e.currentTarget.src = './logo.png';
+          }
+        }}
         className={`${logoSize} rounded-md object-contain shrink-0`}
       />
       <span className="inline-flex items-baseline gap-2">

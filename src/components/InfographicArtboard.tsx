@@ -4,7 +4,7 @@ import type {
   DesignProject,
   LayerKey,
 } from '../types/studio';
-import { formatRating, getAssetUrl } from '../utils/studioLogic';
+import { formatRating, getAssetUrl, resolveLogoUrl } from '../utils/studioLogic';
 import { GoldCrownIcon } from './BrandLogo';
 
 interface InfographicArtboardProps {
@@ -170,9 +170,14 @@ export const InfographicArtboard: React.FC<InfographicArtboardProps> = ({
         >
           {project.footer.mode === 'logo_text' && (
             <img
-              src={project.footer.customLogoUrl || getAssetUrl('logo.png')}
+              src={resolveLogoUrl(project.footer.customLogoUrl)}
               alt="OtakuFlQma"
               referrerPolicy="no-referrer"
+              onError={(e) => {
+                if (e.currentTarget.src !== './logo.png') {
+                  e.currentTarget.src = './logo.png';
+                }
+              }}
               style={{
                 width: iconSize + 8,
                 height: iconSize + 8,

@@ -303,9 +303,68 @@ export function validateProjectJson(raw: unknown):
 }
 
 export function getAssetUrl(path: string): string {
+  if (!path) return '';
+  if (
+    path.startsWith('data:') ||
+    path.startsWith('blob:') ||
+    path.startsWith('http://') ||
+    path.startsWith('https://')
+  ) {
+    return path;
+  }
+
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-  const base = import.meta.env.BASE_URL || './';
+
+  // In the browser, dynamically resolve the application's base path so subpath deployments
+  // like GitHub Pages (e.g. /otakuflqma-rating/) resolve assets reliably without 404s.
+  if (typeof window !== 'undefined' && window.location) {
+    let basePath = window.location.pathname || '/';
+    if (/\/[^/]+\.[^/]+$/.test(basePath)) {
+      basePath = basePath.slice(0, basePath.lastIndexOf('/') + 1);
+    } else if (!basePath.endsWith('/')) {
+      basePath = `${basePath}/`;
+    }
+    return `${basePath}${cleanPath}`;
+  }
+
+  const base =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? import.meta.env.BASE_URL || './'
+      : './';
   if (base === './') return `./${cleanPath}`;
   return base.endsWith('/') ? `${base}${cleanPath}` : `${base}/${cleanPath}`;
 }
+
+export function resolveLogoUrl(url?: string | null): string {
+  if (!url || typeof url !== 'string') {
+    return getAssetUrl('logo.png');
+  }
+
+  const trimmed = url.trim();
+
+  // Recognize any variant of the default logo or legacy AI studio asset path
+  if (
+    !trimmed ||
+    trimmed === 'logo.png' ||
+    trimmed === './logo.png' ||
+    trimmed === '/logo.png' ||
+    trimmed.endsWith('/logo.png') ||
+    trimmed.includes('Logo_372f86d9')
+  ) {
+    return getAssetUrl('logo.png');
+  }
+
+  // Preserve custom uploaded data URIs or external URLs
+  if (
+    trimmed.startsWith('data:') ||
+    trimmed.startsWith('blob:') ||
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://')
+  ) {
+    return trimmed;
+  }
+
+  return getAssetUrl(trimmed);
+}
+
 

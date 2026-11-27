@@ -19,7 +19,11 @@ import type {
   SeasonalLayoutMode,
   UploadedAssetRecord,
 } from '../../types/studio';
-import { reorderLayer, sortEntriesByRating } from '../../utils/studioLogic';
+import {
+  reorderLayer,
+  resolveLogoUrl,
+  sortEntriesByRating,
+} from '../../utils/studioLogic';
 
 export type RightPanelTab = 'layers' | 'rating' | 'library';
 
@@ -842,39 +846,61 @@ export const RightStylePanel: React.FC<RightStylePanelProps> = ({
                       <span>أيقونات التواصل</span>
                     </label>
 
-                    <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#101318] hover:bg-white/10 text-[11px] text-white border border-white/10 cursor-pointer">
-                      <Upload className="w-3 h-3" />
-                      <span>شعار مخصص</span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (!file) return;
-                          const reader = new FileReader();
-                          reader.onload = () => {
-                            if (typeof reader.result === 'string') {
-                              const dataUrl = reader.result;
-                              onUpdateProject((p) => ({
-                                ...p,
-                                footer: {
-                                  ...p.footer,
-                                  customLogoUrl: dataUrl,
-                                },
-                              }));
-                              onSaveUploadedAsset?.({
-                                name: file.name,
-                                mimeType: file.type || 'image/png',
-                                dataUrl,
-                                kind: 'logo',
-                              });
-                            }
-                          };
-                          reader.readAsDataURL(file);
-                        }}
-                        className="sr-only"
+                    <div className="flex items-center gap-1.5">
+                      <img
+                        src={resolveLogoUrl(project.footer.customLogoUrl)}
+                        alt="شعار"
+                        className="w-6 h-6 object-contain rounded bg-black/40 border border-white/10"
                       />
-                    </label>
+                      {Boolean(project.footer.customLogoUrl) && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onUpdateProject((p) => ({
+                              ...p,
+                              footer: { ...p.footer, customLogoUrl: '' },
+                            }))
+                          }
+                          className="px-2 py-1 rounded bg-[#101318] hover:bg-white/10 text-[10px] text-[#CCCAC5] hover:text-white border border-white/10"
+                          title="استعادة شعار أوتاكو في القمة الرسمي"
+                        >
+                          الشعار الأصلي
+                        </button>
+                      )}
+                      <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#101318] hover:bg-white/10 text-[11px] text-white border border-white/10 cursor-pointer">
+                        <Upload className="w-3 h-3" />
+                        <span>شعار مخصص</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (!file) return;
+                            const reader = new FileReader();
+                            reader.onload = () => {
+                              if (typeof reader.result === 'string') {
+                                const dataUrl = reader.result;
+                                onUpdateProject((p) => ({
+                                  ...p,
+                                  footer: {
+                                    ...p.footer,
+                                    customLogoUrl: dataUrl,
+                                  },
+                                }));
+                                onSaveUploadedAsset?.({
+                                  name: file.name,
+                                  mimeType: file.type || 'image/png',
+                                  dataUrl,
+                                  kind: 'logo',
+                                });
+                              }
+                            };
+                            reader.readAsDataURL(file);
+                          }}
+                          className="sr-only"
+                        />
+                      </label>
+                    </div>
                   </div>
                 </div>
               )}
