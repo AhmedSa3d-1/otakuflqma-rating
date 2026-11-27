@@ -61,24 +61,26 @@ const SocialDots: React.FC<{ color: string; size: number }> = ({
     style={{
       display: 'inline-flex',
       alignItems: 'center',
-      gap: Math.round(size * 0.45),
+      gap: Math.round(size * 0.55),
       color,
     }}
     aria-hidden="true"
   >
-    {/* Instagram */}
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-    {/* X / Threads */}
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M4 4l16 16M20 4L4 20" />
-    </svg>
     {/* Facebook */}
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3.2l.8-4H12V7a1 1 0 0 1 1-1h2V3z" />
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+    </svg>
+    {/* Instagram */}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+    </svg>
+    {/* Threads */}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12c0-2.508.928-4.8 2.467-6.567" />
+      <path d="M15.731 11.832c-.086-.717-.58-1.282-1.503-1.282-1.42 0-2.316 1.116-2.316 3.12 0 1.956.884 3.033 2.27 3.033 1.05 0 1.636-.597 1.764-1.536" />
+      <path d="M14.185 16.89c-1.127.332-2.392-.166-2.825-1.243-.433-1.077-.193-2.652.718-3.729.851-.995 2.155-1.52 3.563-1.409.11 0 .221.011.331.022.055 1.05-.055 2.127-.475 3.122-.42 1.005-1.077 1.679-1.312 1.933z" />
     </svg>
   </span>
 );
@@ -166,27 +168,20 @@ export const InfographicArtboard: React.FC<InfographicArtboardProps> = ({
             border: `1px solid ${hexToRgba(project.goldColor, 35)}`,
           }}
         >
-          {project.footer.mode === 'logo_text' &&
-            (project.footer.customLogoUrl ? (
-              <img
-                src={project.footer.customLogoUrl}
-                alt="OtakuFlQma"
-                referrerPolicy="no-referrer"
-                style={{
-                  width: iconSize + 6,
-                  height: iconSize + 6,
-                  objectFit: 'contain',
-                  borderRadius: 4,
-                  flexShrink: 0,
-                }}
-              />
-            ) : (
-              <GoldCrownIcon
-                size={iconSize + 4}
-                className=""
-                style={{ width: iconSize + 4, height: iconSize + 4, flexShrink: 0 }}
-              />
-            ))}
+          {project.footer.mode === 'logo_text' && (
+            <img
+              src={project.footer.customLogoUrl || '/assets/aistudio/Logo_372f86d9.png'}
+              alt="OtakuFlQma"
+              referrerPolicy="no-referrer"
+              style={{
+                width: iconSize + 8,
+                height: iconSize + 8,
+                objectFit: 'contain',
+                borderRadius: 4,
+                flexShrink: 0,
+              }}
+            />
+          )}
           <span
             style={{
               fontFamily: '"Outfit", "Cairo", sans-serif',

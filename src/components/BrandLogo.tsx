@@ -38,29 +38,21 @@ export const GoldCrownIcon: React.FC<{
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
   showArabic = true,
-  customLogoUrl,
+  customLogoUrl = '/assets/aistudio/Logo_372f86d9.png',
 }) => {
-  const crownDims =
-    size === 'sm' ? 'w-4 h-4' : size === 'lg' ? 'w-7 h-7' : 'w-5 h-5';
   const titleSize =
     size === 'sm' ? 'text-sm' : size === 'lg' ? 'text-xl' : 'text-base';
+  const logoSize =
+    size === 'sm' ? 'w-6 h-6' : size === 'lg' ? 'w-9 h-9' : 'w-7 h-7';
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
-      {customLogoUrl ? (
-        <img
-          src={customLogoUrl}
-          alt="OtakuFlQma Logo"
-          referrerPolicy="no-referrer"
-          className={`${
-            size === 'sm' ? 'w-6 h-6' : size === 'lg' ? 'w-9 h-9' : 'w-7 h-7'
-          } rounded object-contain shrink-0`}
-        />
-      ) : (
-        <span className="inline-flex items-center justify-center rounded-lg bg-[#1E222B] border border-[#D4AF37]/35 p-1.5 shrink-0">
-          <GoldCrownIcon className={crownDims} />
-        </span>
-      )}
+      <img
+        src={customLogoUrl}
+        alt="OtakuFlQma Logo"
+        referrerPolicy="no-referrer"
+        className={`${logoSize} rounded-md object-contain shrink-0`}
+      />
       <span className="inline-flex items-baseline gap-2">
         <span
           className={`font-outfit font-extrabold tracking-tight text-white ${titleSize}`}
